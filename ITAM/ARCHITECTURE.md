@@ -1,346 +1,189 @@
-# Architecture Overview
 
-## Project Structure
+# System Architecture – IT Asset Management
 
-Asset-Buddy is a modern full-stack web application with clear separation between frontend and backend:
+## 1. Overview
 
-```
-asset-buddy/
-├── django-backend/           # Django REST API
-│   ├── apps/                 # Core application modules
-│   │   ├── users/           # User management
-│   │   ├── assets/          # Asset management
-│   │   ├── assignments/     # Assignment tracking
-│   │   ├── licenses/        # License management
-│   │   ├── locations/       # Location/facility management
-│   │   ├── maintenance/     # Maintenance tracking
-│   │   ├── manufacturers/   # Manufacturer data
-│   │   ├── notifications/   # Notification system
-│   │   └── reports/         # Report generation
-│   ├── config/              # Django configuration
-│   ├── manage.py            # Django CLI
-│   └── requirements.txt      # Dependencies
-├── frontend/                 # React web application
-│   ├── src/                 # Source code
-│   │   ├── components/      # Reusable components
-│   │   ├── pages/          # Page components
-│   │   ├── hooks/          # Custom hooks
-│   │   ├── utils/          # Utilities
-│   │   └── styles/         # Global styles
-│   ├── package.json         # Dependencies
-│   └── vite.config.ts       # Vite configuration
-├── .github/                 # GitHub configuration
-│   └── workflows/          # CI/CD pipelines
-├── README.md               # Project documentation
-├── CONTRIBUTING.md         # Contribution guide
-├── TESTING.md             # Testing guide
-└── Makefile               # Development commands
-```
+The IT Asset Management System follows a client-server architecture with a React frontend and a Django REST Framework backend.
 
-## Technology Stack
+The frontend provides the user interface, while the backend handles business logic, authentication, data processing, and communication with the database.
 
-### Backend
+The application communicates through HTTP-based REST API endpoints.
 
-| Technology | Purpose | Version |
-|---|---|---|
-| **Django** | Web framework | 5.0+ |
-| **Django REST Framework** | API framework | 3.15+ |
-| **PostgreSQL** | Database | 14+ |
-| **JWT** | Authentication | simplejwt 5.3+ |
-| **Redis** | Caching | 5.0+ (optional) |
-| **Celery** | Task queue | (optional) |
+## 2. High-Level Architecture
 
-### Frontend
+```mermaid
+flowchart TB
+    U[User / Browser]
 
-| Technology | Purpose | Version |
-|---|---|---|
-| **React** | UI framework | 18.3+ |
-| **TypeScript** | Type safety | 5.8+ |
-| **Vite** | Build tool | 5.4+ |
-| **Tailwind CSS** | Styling | 3.4+ |
-| **shadcn/ui** | Component library | Latest |
-| **React Query** | Data fetching | 5.8+ |
-| **React Hook Form** | Form handling | 7.6+ |
+    subgraph FRONTEND["Frontend Layer"]
+        R[React 18]
+        T[TypeScript]
+        UI[Tailwind CSS / shadcn-ui]
+        API[API Client - Axios]
+    end
 
-## Architecture Patterns
+    subgraph BACKEND["Backend Layer"]
+        DJ[Django REST Framework]
+        AUTH[JWT Authentication]
+        
+        subgraph MODULES["Application Modules"]
+            AS[Asset Management]
+            US[User Management]
+            AM[Assignment Management]
+            LM[License Management]
+            MM[Maintenance Management]
+            AU[Audit Management]
+            AT[Attachment Management]
+            NT[Notifications]
+            RP[Reports]
+        end
+    end
 
-### Backend Architecture
+    DB[(PostgreSQL / SQLite)]
 
-#### Django App Structure
-
-Each Django app follows this pattern:
-
-```
-app_name/
-├── migrations/        # Database migrations
-├── __init__.py
-├── admin.py          # Django admin configuration
-├── apps.py           # App configuration
-├── models.py         # Database models
-├── views.py          # API views
-├── serializers.py    # DRF serializers
-├── permissions.py    # Custom permissions
-├── filters.py        # Query filters
-├── urls.py           # URL routing
-├── test_*.py         # Tests
-└── services.py       # Business logic (optional)
+    U --> R
+    R --> T
+    R --> UI
+    R --> API
+    API <-->|HTTP / REST API| DJ
+    DJ --> AUTH
+    DJ --> MODULES
+    MODULES <--> DB
 ```
 
-#### API Layer
-
-- **Models**: Database schema definitions
-- **Serializers**: Data serialization/validation (DRF)
-- **Views**: API endpoints (ViewSets)
-- **Permissions**: Access control
-- **Filters**: Query filtering and search
-- **Services**: Reusable business logic
-
-#### Authentication & Authorization
-
-- **Authentication**: JWT tokens (djangorestframework-simplejwt)
-- **Authorization**: Custom permission classes
-- **Roles**: Based on Django user groups
-
-### Frontend Architecture
-
-#### Component Structure
-
-```
-src/
-├── components/
-│   ├── common/           # Shared components
-│   ├── layouts/          # Layout components
-│   ├── ui/              # shadcn/ui wrapper components
-│   └── forms/           # Form components
-├── pages/               # Page components
-├── hooks/               # Custom React hooks
-├── utils/               # Utility functions
-├── services/            # API services
-├── types/               # TypeScript types
-└── styles/              # Global styles
-```
-
-#### State Management
-
-- **React Query**: Server state management (data fetching, caching)
-- **React Context**: Global UI state
-- **React Hooks**: Local component state
-
-#### API Integration
-
-- **Axios/Fetch**: HTTP client
-- **React Query**: Automatic caching and synchronization
-- **Type Safety**: TypeScript types for API responses
-
-## Data Flow
-
-### Request/Response Flow
-
-```
-Frontend
-  ↓
-[HTTP Request] → Backend
-  ↓
-[URL Router] → [Middleware] → [View/ViewSet]
-  ↓
-[Serializer] → [Model/Database]
-  ↓
-[Serializer] → [Response]
-  ↓
-[HTTP Response] ← Frontend
-```
-
-### Authentication Flow
-
-```
-User Login
-  ↓
-[POST /api/token/] → Backend
-  ↓
-[Generate JWT Tokens] (access + refresh)
-  ↓
-[Store in localStorage] → Frontend
-  ↓
-[Include in Headers] → Subsequent Requests
-```
-
-## Security Considerations
-
-### Backend Security
-
-1. **Authentication**
-   - JWT tokens with expiration
-   - Refresh token rotation
-
-2. **Authorization**
-   - User-based permissions
-   - Group-based roles
-   - Object-level permissions
-
-3. **Data Protection**
-   - CSRF protection
-   - CORS restrictions
-   - Secure headers (HTTPS, HSTS)
-
-4. **Input Validation**
-   - DRF serializer validation
-   - Type checking with mypy
-   - SQL injection protection (ORM)
-
-5. **Secrets Management**
-   - Environment variables (.env)
-   - No hardcoded credentials
-   - Secret key rotation
+## 3. Frontend Architecture
 
-### Frontend Security
+The frontend is developed using React and TypeScript.
 
-1. **Data Validation**
-   - TypeScript type checking
-   - Form validation (React Hook Form)
-   - Zod schema validation
+Its responsibilities include:
 
-2. **XSS Prevention**
-   - React auto-escaping
-   - No innerHTML usage
+- Displaying application interfaces and dashboards.
+- Managing user interactions.
+- Communicating with backend API endpoints.
+- Handling application navigation.
+- Managing client-side form validation.
+- Displaying asset records and reports.
+- Supporting QR-code scanning and identification.
 
-3. **CSRF Protection**
-   - CSRF tokens in requests
+### Main Frontend Technologies
 
-4. **Secure Storage**
-   - Tokens in localStorage (consider httpOnly)
-   - No sensitive data in localStorage
+| Technology | Purpose |
+|---|---|
+| React | User interface development |
+| TypeScript | Type safety |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI components |
+| React Router | Application navigation |
+| TanStack React Query | Server-state management |
+| Axios | API communication |
+| Zod | Data validation |
 
-## Performance Optimization
+## 4. Backend Architecture
 
-### Backend
+The backend is built using Python, Django, and Django REST Framework.
 
-1. **Database**
-   - Query optimization (select_related, prefetch_related)
-   - Indexing on frequently queried fields
-   - Connection pooling
+It is responsible for:
 
-2. **Caching**
-   - Redis for session and data caching
-   - API response caching
-   - Query result caching
+- Processing API requests.
+- Enforcing authentication and permissions.
+- Implementing business logic.
+- Validating incoming data.
+- Managing database operations.
+- Generating reports and exports.
+- Handling attachments and document operations.
 
-3. **Pagination**
-   - Limit default page size
-   - Cursor-based pagination for large datasets
+### Main Backend Modules
 
-4. **Async Tasks**
-   - Celery for long-running tasks
-   - Background email sending
+| Module | Responsibility |
+|---|---|
+| users | Authentication and user administration |
+| assets | Asset registration and inventory |
+| assignments | Asset allocation and returns |
+| licenses | Software license management |
+| locations | Organizational locations |
+| maintenance | Maintenance records and scheduling |
+| manufacturers | Manufacturer information |
+| attachments | Document storage and version history |
+| audits | Physical audits and findings |
+| notifications | System notifications |
+| reports | Reporting and analytics |
+| core | Shared application functionality |
 
-### Frontend
+## 5. Database Architecture
 
-1. **Code Splitting**
-   - Route-based code splitting
-   - Lazy loading components
+The application supports PostgreSQL and SQLite.
 
-2. **Bundling**
-   - Vite tree-shaking
-   - Minification
+### PostgreSQL
 
-3. **Caching**
-   - HTTP cache headers
-   - Service workers
+PostgreSQL is used for the production database configuration.
 
-4. **State Management**
-   - React Query caching
-   - Memoization (React.memo, useMemo)
+It stores application data including:
 
-## Deployment Architecture
+- Asset records.
+- User information.
+- Assignment history.
+- Software licenses.
+- Maintenance records.
+- Audit information.
+- Locations and manufacturers.
+- Notification and attachment metadata.
 
-### Development
+### SQLite
 
-```
-localhost:5173 (Frontend)
-	 ↓
-localhost:8000 (Backend API)
-	 ↓
-sqlite3 (Local Database)
-```
+SQLite is available as a lightweight database option for development.
 
-### Production
+The database configuration is controlled through environment variables.
 
-```
-CDN/Nginx (Frontend - Static)
-	 ↓
-API Gateway
-	 ↓
-Kubernetes/Docker (Backend Services)
-	 ↓
-PostgreSQL (RDS)
-Redis (Cache)
-S3 (File Storage)
-```
+## 6. Authentication and Security
 
-## Error Handling
+The backend uses JSON Web Token (JWT) authentication.
 
-### Backend
+The security architecture includes:
 
-- Structured error responses
-- HTTP status codes
-- Detailed error messages (development only)
-- Error logging with context
+- Token-based authentication.
+- Role-based access permissions.
+- Backend request validation.
+- Controlled API access.
+- Secure attachment download handling.
+- Environment-based configuration.
 
-### Frontend
+Sensitive configuration values must be stored outside source control.
 
-- Global error boundary
-- User-friendly error messages
-- Error logging/tracking
-- Retry mechanisms
+## 7. Application Request Flow
 
-## Testing Strategy
+A typical application request follows this process:
 
-### Backend
+1. A user interacts with the React frontend.
+2. The frontend sends an HTTP request to the Django REST API.
+3. The backend processes authentication and permissions.
+4. The relevant application module handles the request.
+5. The backend reads or updates database records.
+6. The API returns a response.
+7. The frontend updates the displayed information.
 
-- **Unit Tests**: 60%+ coverage
-- **Integration Tests**: Critical paths
-- **API Tests**: All endpoints
+## 8. Reporting and Data Export
 
-### Frontend
+The reporting functionality provides visibility into organizational assets and operations.
 
-- **Unit Tests**: 50%+ coverage
-- **Component Tests**: Visual components
-- **E2E Tests**: User workflows
+The application includes dashboard summaries, analytical reports, and document or spreadsheet exports.
 
-## Monitoring & Logging
+## 9. Deployment Architecture
 
-### Logging
+The deployment environment is documented separately in:
 
-- **Level**: DEBUG, INFO, WARNING, ERROR
-- **Format**: JSON for structured logs
-- **Destinations**: Console, File, ELK Stack
+[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
 
-### Monitoring
+This separates application architecture from server configuration and deployment procedures.
 
-- Application health checks
-- Error tracking (Sentry)
-- Performance monitoring (New Relic/DataDog)
-- Log aggregation (ELK)
+## 10. Future Architectural Improvements
 
-## Scaling Considerations
+Potential improvements include:
 
-1. **Horizontal Scaling**
-   - Stateless API servers
-   - Load balancing
-   - Database replication
-
-2. **Vertical Scaling**
-   - Optimize queries
-   - Increase cache layer
-   - Database indexing
-
-3. **Microservices** (future)
-   - Split large apps into services
-   - API gateway
-   - Message queue (RabbitMQ, Kafka)
-
----
-
-For implementation details, see:
-- [Django Documentation](https://docs.djangoproject.com/)
-- [React Documentation](https://react.dev/)
-- [DRF Documentation](https://www.django-rest-framework.org/)
+- Integration with enterprise identity providers.
+- Enhanced API monitoring and logging.
+- Automated backup and recovery workflows.
+- Improved caching strategies.
+- Expanded automated testing.
+- Scalable attachment storage.
+- Advanced analytics and reporting.
