@@ -154,6 +154,25 @@ The application follows a client-server architecture.
 ## Screenshots
 
 Application screenshots will be added here to demonstrate the main features and user interface.
+### Dashboard
+![ITAM Dashboard](screenshots/DASHBOARD.png)
+### Asset Inventory
+![Asset Inventory](screenshots/ASSETS.png)
+
+### Asset Details
+![Asset Details](screenshots/ASSETDETAIL.png)
+
+### Assignments
+![Asset Assignments](screenshots/ASSIGMENT.png)
+
+### Maintenance
+![Maintenance Management](screenshots/MAINTENANCE.png)
+
+### Reports
+![ITAM Reports](screenshots/REPORTS.png)
+
+###ASSET REPORT GENERATION
+![ITAM REPORT GENERATION](screenshots/REPORTGENERATION.png)
 
 ## Installation Instructions
 
