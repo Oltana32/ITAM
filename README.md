@@ -163,7 +163,7 @@ Application screenshots will be added here to demonstrate the main features and 
 ![Asset Details](screenshots/ASSET_DETAIL.png)
 
 ### Assignments
-![Asset Assignments](screenshots/ASSIGMENT.png)
+![Asset Assignments](screenshots/ASSIGNMENT.png)
 
 ### Maintenance
 ![Maintenance Management](screenshots/MAINTENANCE.png)
