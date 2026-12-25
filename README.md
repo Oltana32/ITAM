@@ -153,7 +153,6 @@ The application follows a client-server architecture.
 
 ## Screenshots
 
-Application screenshots will be added here to demonstrate the main features and user interface.
 ### Dashboard
 ![ITAM Dashboard](screenshots/DASHBOARD.png)
 ### Asset Inventory
