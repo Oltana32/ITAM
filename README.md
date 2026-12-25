@@ -172,7 +172,7 @@ Application screenshots will be added here to demonstrate the main features and 
 ![ITAM Reports](screenshots/REPORTS.png)
 
 ###ASSET REPORT GENERATION
-![ITAM REPORT GENERATION](screenshots/REPORT_GENERATION.png)
+![ITAM REPORT GENERATION](screenshots/ASSET_REPORT_GENERATION.png)
 
 ## Installation Instructions
 
