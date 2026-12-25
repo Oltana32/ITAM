@@ -1,25 +1,48 @@
-# Ignore environment files and local databases
-.env
-db.sqlite3
 
-# Python virtual environment
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
 venv/
 env/
 .venv/
-
-# Node
-node_modules/
-
-# Bytecode and caches
 __pycache__/
 *.py[cod]
-
-# Test and coverage
 .pytest_cache/
 .coverage
 htmlcov/
 
-# OS / editor
+# Django generated files
+*.sqlite3
+*.db
+media/
+uploads/
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs and database backups
+*.log
+*.dump
+*.sql
+*.bak
+
+# Certificates and private keys
+*.pem
+*.key
+
+# Editors and operating systems
 .DS_Store
+.vscode/
+.idea/
+
 .vscode/
 .idea/
