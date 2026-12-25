@@ -160,7 +160,7 @@ Application screenshots will be added here to demonstrate the main features and 
 ![Asset Inventory](screenshots/ASSETS.png)
 
 ### Asset Details
-![Asset Details](screenshots/ASSETDETAIL.png)
+![Asset Details](screenshots/ASSET_DETAIL.png)
 
 ### Assignments
 ![Asset Assignments](screenshots/ASSIGMENT.png)
@@ -172,7 +172,7 @@ Application screenshots will be added here to demonstrate the main features and 
 ![ITAM Reports](screenshots/REPORTS.png)
 
 ###ASSET REPORT GENERATION
-![ITAM REPORT GENERATION](screenshots/REPORTGENERATION.png)
+![ITAM REPORT GENERATION](screenshots/REPORT_GENERATION.png)
 
 ## Installation Instructions
 
